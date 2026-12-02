@@ -1,0 +1,963 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Tres actividades interactivas de acompañamiento para Química de décimo del Colegio Santa María.">
+<title>Actividades de acompañamiento | Química 10°</title>
+<style>
+:root {
+  color-scheme: light;
+  --primary: #0f6b78;
+  --deep: #123742;
+  --accent: #f2b84b;
+  --ink: #18383f;
+  --muted: #49616a;
+  --line: #bed7d8;
+  --wash: #eff7f6;
+  --paper: #fff;
+  --shadow: 0 6px 22px #153f4612;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--wash); color: var(--ink); font: 1rem/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+.wrap { width: min(1080px, calc(100% - 2rem)); margin-inline: auto; }
+.cover { background: linear-gradient(118deg, #123742, #0f6b78); border-top: 6px solid var(--accent); color: #fff; }
+.cover-content { display: flex; align-items: center; justify-content: space-between; gap: 1.25rem; padding-block: 2.25rem; }
+.cover-art { width: min(34%, 350px); height: auto; flex: none; }
+.brand, .kicker { margin: 0 0 .45rem; font-size: .78rem; letter-spacing: .09em; font-weight: 800; text-transform: uppercase; }
+.brand, .cover-meta { color: #d9f3ef; }
+.cover h1 { color: #fff; font-size: clamp(2rem, 5.6vw, 3.6rem); margin: 0 0 .85rem; }
+.cover-meta { margin: 0; }
+nav { position: sticky; top: 0; z-index: 4; background: #fff; border-bottom: 1px solid var(--line); }
+.nav-inner, .flex { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; }
+.nav-inner { padding-block: .45rem; }
+.save-status { margin-inline-start: auto; color: var(--muted); font-size: .83rem; }
+main { padding-block: 1.25rem 2.5rem; min-height: 50vh; }
+footer { border-top: 1px solid var(--line); color: var(--muted); padding-block: 1.1rem; font-size: .88rem; }
+h1, h2, h3 { color: var(--deep); line-height: 1.16; margin: 0 0 .65rem; }
+h1 { font-size: clamp(1.8rem, 4.6vw, 2.8rem); }
+h2 { font-size: clamp(1.36rem, 3vw, 1.9rem); }
+h3 { font-size: 1.12rem; }
+p { margin: 0 0 .75rem; }
+.kicker { color: var(--primary); }
+.muted { color: var(--muted); }
+.number { font-variant-numeric: tabular-nums; }
+.card { background: var(--paper); border: 1px solid var(--line); border-radius: 1rem; box-shadow: var(--shadow); padding: clamp(.9rem, 2.8vw, 1.5rem); min-width: 0; margin-bottom: 1rem; }
+.intro { border-top: 4px solid var(--primary); }
+.tiles { display: grid; gap: .8rem; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.tile { display: flex; flex-direction: column; align-items: stretch; }
+.tile-heading { display: grid; grid-template-columns: minmax(0,1fr) min(34%,115px); align-items: center; gap: .6rem; }
+.tile-heading h3 { font-size: clamp(1.16rem, 2.1vw, 1.48rem); }
+.tile-art { display: block; width: 100%; height: auto; }
+.tile .button { align-self: start; margin-top: auto; }
+.progress-label { display: block; margin: .65rem 0; color: var(--muted); font-size: .88rem; }
+progress { display: block; width: 100%; height: .7rem; accent-color: var(--primary); }
+button, input, select, textarea { font: inherit; }
+button, .button, nav a {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; padding: .48rem .8rem; border: 1px solid var(--line); border-radius: .62rem;
+  touch-action: manipulation;
+  color: var(--deep); background: var(--paper); cursor: pointer; text-decoration: none; font-weight: 700;
+}
+button:hover, .button:hover, nav a:hover { background: #e5f4f2; }
+.decimo-home { color: var(--primary); }
+button:disabled { opacity: .65; cursor: default; }
+.primary, nav a[aria-current="page"] { color: #fff; background: var(--primary); border-color: var(--primary); }
+.primary:hover, nav a[aria-current="page"]:hover { background: #095662; }
+:focus-visible { outline: 3px solid #98510a; outline-offset: 3px; }
+main:focus { outline: none; }
+.fields, .factors { display: grid; gap: .7rem; grid-template-columns: repeat(2,minmax(0,1fr)); }
+.identity { display: grid; gap: .7rem; grid-template-columns: minmax(0,2fr) minmax(0,1fr) minmax(0,1fr); }
+.field { display: block; margin-block: .55rem; font-weight: 650; min-width: 0; }
+.field :is(input, textarea, select) {
+  display: block; width: 100%; min-height: 44px; padding: .45rem .65rem; margin-top: .25rem;
+  border-radius: .5rem; border: 1px solid #85a7aa; background: #fcfefe; color: var(--ink); font-weight: 400;
+}
+.field textarea { resize: vertical; min-height: 91px; }
+.field input[type=date] { min-width: 0; max-width: 100%; }
+.task-heading { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .65rem; margin-bottom: .55rem; }
+.task-heading h3 { margin: 0; flex: 1 1 auto; }
+.task-number { display: inline-grid; place-items: center; background: #dff2ee; color: #124a51; border-radius: .45rem; width: 2rem; height: 2rem; font-weight: 800; }
+.points { margin-inline-start: auto; font-size: .83rem; color: var(--muted); }
+.callout { background: var(--wash); border-left: 4px solid var(--accent); border-radius: 0 .6rem .6rem 0; padding: .7rem .85rem; margin: .65rem 0; }
+summary { cursor: pointer; color: var(--primary); font-weight: 750; padding-block: .35rem; }
+summary + p { margin-top: .45rem; }
+.table-wrap { overflow-x: auto; margin-block: .65rem; }
+table { width: 100%; border-collapse: collapse; }
+th, td { border: 1px solid var(--line); padding: .45rem .6rem; text-align: center; }
+th { background: #e4f3f2; }
+caption { text-align: left; font-weight: 750; margin-bottom: .4rem; }
+.chart-choices { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .65rem; }
+fieldset { min-width: 0; margin: .65rem 0; border: 0; padding: 0; }
+legend { margin-bottom: .35rem; padding: 0; font-weight: 750; }
+.option {
+  display: flex; align-items: flex-start; gap: .5rem; background: #f9fcfc; padding: .55rem .7rem;
+  border: 1px solid var(--line); border-radius: .6rem; margin-bottom: .4rem; min-height: 44px; cursor: pointer;
+}
+.option input { margin: .28rem 0 0; inline-size: 1.05em; block-size: 1.05em; flex: none; accent-color: var(--primary); }
+.option:has(input:checked) { background: #e5f5f2; border-color: var(--primary); }
+.chart-option { display: grid; grid-template-columns: auto 1fr; align-items: start; padding: .45rem; }
+.chart-option svg { grid-column: 1/-1; width: 100%; height: auto; }
+.chart-axis { stroke: #314e58; stroke-width: 1.35; fill: none; }
+.chart-guide { stroke: #bfd8da; stroke-width: .7; fill: none; }
+.chart text { font: 8px system-ui, sans-serif; fill: var(--ink); }
+.chart-line { stroke: #0f6b78; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+.feedback { color: #166345; font-weight: 650; margin: .5rem 0 0; }
+.feedback[data-kind="retry"] { color: #873a16; }
+.feedback:empty { margin: 0; }
+.tokens { padding: .8rem; background: var(--wash); border-radius: .7rem; margin-block: .75rem; }
+.token-row { display: grid; grid-template-columns: 5.4rem minmax(0,1fr); gap: .45rem; align-items: start; margin-block: .48rem; }
+.token-row strong { padding-top: .6rem; }
+.token { min-width: 44px; border-radius: 1.2rem; padding-inline: .55rem; }
+.token[aria-pressed="true"] { background: var(--accent); border-color: #98510a; }
+.rounds { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .65rem; }
+.round { padding: .7rem; border: 1px solid var(--line); border-radius: .65rem; margin-top: .25rem; }
+.round legend { padding-inline: .35rem; }
+.puzzle { display: grid; grid-template-columns: minmax(0,2fr) minmax(0,1.4fr); gap: 1.15rem; align-items: start; }
+.puzzle ol { padding-inline-start: 1.2rem; margin-top: .3rem; }
+.puzzle li { margin-bottom: .5rem; }
+.grid-scroll { max-width: 100%; overflow-x: auto; padding: 4px; margin: -4px; }
+.word-grid { display: grid; grid-template-columns: repeat(9,minmax(0,1fr)); gap: 3px; width: min(100%,450px); margin-block: .5rem; }
+.grid-scroll.large .word-grid { min-width: 420px; }
+.word-grid button { display: grid; place-items: center; width: 100%; min-height: 0; aspect-ratio: 1; padding: 0; border-radius: .3rem; line-height: 1; touch-action: manipulation; }
+.word-grid button:focus-visible { outline-offset: -3px; }
+.word-grid button.found { background: #d4efe6; border-color: #6ca994; }
+.word-grid button.start { background: #ffdd95; border-color: #98510a; }
+.word-chip { padding: .2rem .55rem; background: #d4efe6; border-radius: 1rem; font-weight: 650; }
+.result-item { border-top: 1px solid var(--line); padding-block: .8rem; }
+.result-item h3 { margin-bottom: .5rem; }
+.answers { margin: 0 0 .75rem; }
+.answers dt { font-weight: 730; }
+.answers dd { margin: 0 0 .6rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+.result-section + .result-section { margin-top: 1.2rem; }
+.criteria { display: grid; gap: .3rem; margin-top: .55rem; }
+.criteria .option { margin: 0; }
+.report-meta { color: var(--muted); overflow-wrap: anywhere; }
+.toast { position: fixed; z-index: 9; inset: auto auto 1rem 50%; transform: translateX(-50%); max-width: calc(100vw - 2rem); width: max-content; padding: .65rem 1rem; color: #fff; background: var(--deep); border-radius: .65rem; box-shadow: var(--shadow); }
+.skip { position: absolute; left: -100vw; }
+.skip:focus { left: 1rem; top: 1rem; z-index: 6; background: #fff; padding: .5rem; }
+[hidden] { display: none !important; }
+@media (max-width: 780px) {
+  .tiles { grid-template-columns: 1fr; }
+  .tile-heading { grid-template-columns: minmax(0,1fr) min(30%,110px); }
+  .save-status { flex-basis: 100%; margin-inline-start: 0; }
+}
+@media (max-width: 630px) {
+  .cover-art { display: none; }
+  .cover-content { padding-block: 1.35rem; }
+  .puzzle { grid-template-columns: 1fr; gap: .6rem; }
+  .chart-choices { grid-template-columns: 1fr; }
+  .chart-option { grid-template-columns: auto 2ch minmax(0,1fr); align-items: center; }
+  .chart-option svg { grid-column: auto; max-width: 240px; justify-self: center; }
+}
+@media (max-width: 480px) {
+  .wrap { width: calc(100% - 1.2rem); }
+  .identity, .fields, .rounds { grid-template-columns: 1fr; gap: 0; }
+  .nav-inner { gap: .3rem; }
+  .nav-inner a { padding-inline: .5rem; font-size: .9rem; }
+  .tile .button { align-self: stretch; }
+  .token-row { grid-template-columns: 1fr; }
+  th, td { padding: .35rem; }
+}
+@media print {
+  body { background: #fff; color: #000; font-size: 10.5pt; }
+  header, nav, footer, .no-print, .toast, .skip { display: none !important; }
+  main, .wrap { width: 100%; padding: 0; }
+  .card { border: 0; padding: 0; box-shadow: none; }
+  .result-item { break-inside: avoid; }
+  .result-section + .result-section { break-before: page; }
+}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="cover" id="portada">
+  <div class="wrap cover-content">
+    <div>
+      <p class="brand">Colegio Santa María</p>
+      <h1>Actividades de<br>acompañamiento</h1>
+      <p class="cover-meta">Departamento de Química · Grado 10° · Docente Mónica Pérez</p>
+    </div>
+    <svg class="cover-art" viewBox="0 0 360 205" aria-hidden="true">
+      <defs>
+        <pattern id="cuadricula" width="17" height="17" patternUnits="userSpaceOnUse">
+          <path d="M17 0H0v17" stroke="#a1dfdc" stroke-opacity=".22" fill="none"/>
+        </pattern>
+        <clipPath id="interior-matraz"><path d="M151 39h39v42l38 69a14 14 0 0 1-12 22h-91a14 14 0 0 1-12-22l38-69z"/></clipPath>
+      </defs>
+      <rect x="3" y="3" width="354" height="199" rx="22" fill="#194f59" stroke="#a1dfdc" stroke-opacity=".45"/>
+      <rect x="12" y="12" width="336" height="181" rx="17" fill="url(#cuadricula)"/>
+      <path d="M151 39h39v42l38 69a14 14 0 0 1-12 22h-91a14 14 0 0 1-12-22l38-69z" fill="#b6f4ef" fill-opacity=".15"/>
+      <path d="M107 130q37-17 66-2t65-3v57H107z" fill="#54c6c9" clip-path="url(#interior-matraz)"/>
+      <path d="M145 39h51m-45 0v42l-38 69a14 14 0 0 0 12 22h91a14 14 0 0 0 12-22l-38-69V39m5 75h13m-7 15h16m-9 15h16"
+            fill="none" stroke="#d4f9f4" stroke-width="3" stroke-linecap="round"/>
+      <g fill="#f2b84b"><circle cx="145" cy="150" r="4"/><circle cx="175" cy="156" r="5"/><circle cx="188" cy="142" r="3"/><circle cx="165" cy="111" r="3"/><circle cx="173" cy="91" r="2.5"/></g>
+      <path d="m36 111 26-28 29 18M62 83l6-24" stroke="#c7f1ee" stroke-width="4" fill="none"/>
+      <g stroke="#174e59" stroke-width="2"><circle cx="36" cy="111" r="10" fill="#86d7ea"/><circle cx="62" cy="83" r="13" fill="#b4a6e2"/><circle cx="91" cy="101" r="10" fill="#86d7ea"/><circle cx="68" cy="59" r="7" fill="#f2b84b"/></g>
+      <path d="M250 74v76h78" stroke="#c5e8e6" stroke-width="2.5" fill="none"/>
+      <path d="M259 83c11 25 25 36 62 54" stroke="#f2b84b" stroke-width="4" stroke-linecap="round" fill="none"/>
+      <g fill="#f2b84b"><circle cx="259" cy="83" r="4"/><circle cx="283" cy="116" r="4"/><circle cx="321" cy="137" r="4"/></g>
+    </svg>
+  </div>
+</header>
+<nav aria-label="Navegación principal">
+  <div class="wrap nav-inner">
+    <a class="decimo-home" href="./">‹ Volver al menú de décimo</a>
+    <a href="#inicio" data-page="inicio">Menú de actividades</a>
+    <a href="#resultados" data-page="resultados">Mis resultados</a>
+    <span id="estado-guardado" class="save-status"></span>
+  </div>
+</nav>
+<main class="wrap" id="contenido" tabindex="-1"></main>
+<footer><div class="wrap">Colegio Santa María · Departamento de Química · 10°</div></footer>
+<div id="aviso" class="toast" role="status" hidden></div>
+<input type="file" id="archivo-respaldo" accept=".json,application/json" hidden aria-label="Seleccionar respaldo">
+<noscript><p class="wrap">Abre el archivo en un navegador con JavaScript para resolver y guardar las actividades.</p></noscript>
+<script>
+'use strict';
+const grid = [
+  'SMSCMELPM', 'MOLARIDAD', 'LRLCFCQNV', 'FFFVCJMOO', 'MTDSEERMT',
+  'NNMACNAEU', 'LTPATETCL', 'NNPDCDQEO', 'DILUCIONS'
+].join('');
+const words = [
+  {word: 'SOLUTO', start: 80, end: 35, clue: 'Sustancia que se disuelve.'},
+  {word: 'SOLVENTE', start: 0, end: 70, clue: 'Sustancia en la que se disuelve el soluto.'},
+  {word: 'MOLARIDAD', start: 9, end: 17, clue: 'Moles de soluto por litro de solución.'},
+  {word: 'DILUCIÓN', start: 72, end: 79, clue: 'Disminución de la concentración al añadir solvente.'}
+];
+
+const art = {
+  gases: `<svg class="tile-art" viewBox="0 0 118 94" aria-hidden="true">
+    <rect width="118" height="94" rx="14" fill="#dff0f2"/><circle cx="84" cy="30" r="18" fill="#f7d68a"/>
+    <path d="M15 76h89" stroke="#a5c9cd" stroke-width="1.5"/>
+    <g transform="translate(59 48) rotate(-28)" stroke="#0f6b78" stroke-width="2.15" stroke-linecap="round">
+      <rect x="-25" y="-14" width="54" height="28" rx="4" fill="#fff"/><path d="M-10-11h36v22h-36z" fill="#94d7dc" stroke="none"/>
+      <path d="M-10-13v26m-16-13h-13m0-8v16m68-8h12M0-12v5m8-5v5m8-5v5" fill="none"/>
+      <g fill="#0f6b78" stroke="none"><circle cx="15" cy="2" r="2.2"/><circle cx="22" cy="6" r="2.2"/><circle cx="2" cy="7" r="2.2"/><circle cx="6" cy="-2" r="2.2"/></g>
+    </g>
+  </svg>`,
+  estequiometria: `<svg class="tile-art" viewBox="0 0 118 94" aria-hidden="true">
+    <rect width="118" height="94" rx="14" fill="#efebf8"/><circle cx="59" cy="47" r="34" fill="#e3d9f3"/>
+    <path d="m28 64 31-22 31 22" stroke="#5b4784" stroke-width="8" fill="none"/>
+    <g stroke-width="2"><circle cx="28" cy="64" r="13" fill="#c9eaf3" stroke="#235b85"/><circle cx="90" cy="64" r="13" fill="#c9eaf3" stroke="#235b85"/><circle cx="59" cy="38" r="19" fill="#ae97d5" stroke="#5b4784"/></g>
+    <g fill="#fff"><circle cx="23" cy="60" r="3.5"/><circle cx="85" cy="60" r="3.5"/><circle cx="53" cy="33" r="5.5"/></g>
+    <circle cx="94" cy="24" r="5" fill="#f2b84b"/><circle cx="22" cy="28" r="3" fill="#b5a0d9"/>
+  </svg>`,
+  soluciones: `<svg class="tile-art" viewBox="0 0 118 94" aria-hidden="true">
+    <rect width="118" height="94" rx="14" fill="#e7f2fc"/><circle cx="74" cy="38" r="28" fill="#d4e6f9"/>
+    <path d="M47 23h20v23l17 26a7 7 0 0 1-6 11H36a7 7 0 0 1-6-11l17-26z" stroke="#235b85" stroke-width="2" fill="#fff"/>
+    <path d="M38 66q7-8 17-3t20 0l6 10a4 4 0 0 1-4 7H37a4 4 0 0 1-4-7z" fill="#86cbda"/>
+    <path d="M44 23h26" stroke="#235b85" stroke-width="2.3" stroke-linecap="round"/>
+    <g fill="#fff"><circle cx="50" cy="72" r="3.5"/><circle cx="64" cy="75" r="2.5"/><circle cx="60" cy="66" r="2"/></g>
+    <circle cx="88" cy="28" r="5" fill="#91c7ee"/><circle cx="95" cy="16" r="3" fill="#91c7ee"/>
+  </svg>`
+};
+
+const field = (id, label, kind = 'text', values = []) => ({id, label, kind, values});
+const automatic = (text, verify) => ({text, verify});
+const manual = (text, evidence, verify) => ({text, evidence, verify});
+const numeric = (id, target) => {
+  const value = get(id).trim().replace(',', '.');
+  return /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(value) && Math.abs(Number(value) - target) < 1e-8;
+};
+const choice = (id, value) => () => get(id) === value;
+const quantity = (id, value) => () => numeric(id, value);
+
+const gasGraph = field('g2-grafica', 'Gráfica elegida', 'graph', [
+  ['A', 'La presión aumenta con el volumen.'],
+  ['B', 'La presión disminuye siguiendo una curva.'],
+  ['C', 'La presión disminuye siguiendo una recta.']
+]);
+const gasV = field('g2-v', 'V de la pareja (mL)', 'number');
+const gasP = field('g2-p', 'P de la pareja (atm)', 'number');
+const recipe = field('e1-ecuacion', 'Ecuación elegida', 'radio', [
+  ['A', 'H₂ + O₂ → H₂O'],
+  ['B', '2 H₂ + O₂ → 2 H₂O'],
+  ['C', 'H₂ + 2 O₂ → 2 H₂O']
+]);
+const rounds = [1, 2].map(round => [
+  field('e2-h' + round, 'H₂ restante', 'number'),
+  field('e2-o' + round, 'O₂ restante', 'number'),
+  field('e2-a' + round, 'H₂O acumulada', 'number')
+]);
+const protocol = field('s5-opcion', 'Protocolo elegido', 'radio', [
+  ['A', 'Tomar la porción calculada y añadir 100,0 mL de agua.'],
+  ['B', 'Tomar la porción calculada y completar con agua hasta 100,0 mL.']
+]);
+
+function calculation(id, name, prompt, unit, key, value, processLabel) {
+  return {
+    id, name, prompt,
+    fields: [
+      field(id + '-proceso', 'Proceso obligatorio', 'area'),
+      field(id + '-resultado', 'Respuesta final (' + unit + ')', 'number')
+    ],
+    key,
+    points: [
+      manual(processLabel, id + '-proceso'),
+      automatic('Resultado final', quantity(id + '-resultado', value))
+    ]
+  };
+}
+
+const activities = {
+  gases: {
+    name: 'Misión jeringa', topic: 'Leyes de los gases',
+    summary: 'Predice, interpreta gráficas y decide con datos.',
+    context: 'Una jeringa sellada contiene aire. El émbolo se mueve lentamente y tanto la cantidad de gas como la temperatura se mantienen constantes.',
+    support: 'P₁ × V₁ = P₂ × V₂. P es la presión absoluta en atm y V es el volumen en mL. Para los retos 3 y 4, parte de 1,0 atm y 12 mL.',
+    tasks: [
+      {
+        id: 'g1', name: 'Predice el cambio',
+        prompt: 'Completa la hipótesis con «Si… entonces… porque…». Explica qué le pasa a la presión cuando disminuye el volumen.',
+        fields: [field('g1-hipotesis', 'Mi hipótesis', 'area')],
+        key: 'Al disminuir el volumen aumenta la presión. Con menos espacio, las partículas chocan con más frecuencia contra las paredes.',
+        points: [manual('Predije que la presión aumenta.', 'g1-hipotesis'), manual('Expliqué el aumento de choques con las paredes.', 'g1-hipotesis')]
+      },
+      {
+        id: 'g2', name: 'Lee las gráficas',
+        prompt: 'Selecciona la gráfica que representa los datos. Registra una pareja intermedia (V, P) que la distinga de las otras.',
+        fields: [gasGraph, gasV, gasP],
+        body: () => gasTable() + renderField(gasGraph) + renderFields([gasV, gasP]),
+        key: 'La gráfica B coincide con los datos. Puedes citar (6 mL, 2,0 atm) o (8 mL, 1,5 atm).',
+        points: [
+          automatic('Gráfica elegida', choice('g2-grafica', 'B')),
+          automatic('Pareja intermedia', () => (numeric('g2-v', 6) && numeric('g2-p', 2)) || (numeric('g2-v', 8) && numeric('g2-p', 1.5)))
+        ]
+      },
+      calculation('g3', 'Presión a 5 mL', 'Calcula la presión al mover el émbolo hasta 5,0 mL.', 'atm',
+        'P₂ = (1,0 atm × 12 mL) ÷ 5,0 mL = 2,4 atm.', 2.4, 'Despejé P₂ y sustituí los datos con sus unidades.'),
+      calculation('g4', 'Volumen límite', 'El modelo admite hasta 2,5 atm. Calcula el volumen cuando se alcanza esa presión.', 'mL',
+        'V₂ = (1,0 atm × 12 mL) ÷ 2,5 atm = 4,8 mL.', 4.8, 'Despejé V₂ y sustituí los datos con sus unidades.'),
+      {
+        id: 'g5', name: 'Toma una decisión',
+        prompt: 'Puedes detener el émbolo en 4 mL o 5 mL. ¿Cuál elegirías para respetar el límite? Justifica con el volumen límite.',
+        fields: [field('g5-eleccion', 'Volumen elegido', 'radio', [['4', '4 mL'], ['5', '5 mL']]), field('g5-razon', 'Justificación', 'area')],
+        key: 'Elige 5 mL. Está por encima del mínimo de 4,8 mL. Con 4 mL, la presión supera 2,5 atm.',
+        points: [automatic('Volumen elegido', choice('g5-eleccion', '5')), manual('Comparé mi elección con el límite de 4,8 mL.', 'g5-razon')]
+      }
+    ]
+  },
+  estequiometria: {
+    name: 'La fábrica de moléculas', topic: 'Estequiometría',
+    summary: 'Selecciona fichas, arma lotes y calcula cuánta agua se forma.',
+    context: 'Tienes 6 fichas H₂ y 2 fichas O₂. Cada ficha representa una molécula. Un lote usa los coeficientes de la ecuación balanceada.',
+    support: 'Una vez balanceada la ecuación, usa los coeficientes como razón molar. En el reto 4, multiplica los moles de H₂O por su masa molar, 18,0 g/mol.',
+    tasks: [
+      {
+        id: 'e1', name: 'Consigue la receta',
+        prompt: 'Elige la ecuación balanceada y escribe cuántos átomos de H y de O hay a cada lado de la flecha.',
+        fields: [recipe, field('e1-h', 'Átomos de H por lado', 'number'), field('e1-o', 'Átomos de O por lado', 'number')],
+        key: 'Opción B. Hay 4 átomos de H y 2 átomos de O a cada lado.',
+        points: [automatic('Ecuación balanceada', choice('e1-ecuacion', 'B')), automatic('Conteo de H y O', () => numeric('e1-h', 4) && numeric('e1-o', 2))]
+      },
+      {
+        id: 'e2', name: 'Juega dos rondas',
+        prompt: 'Selecciona las fichas que requiere un lote y toca «Crear lote». Tras cada ronda, registra las fichas restantes y el total de moléculas de H₂O producidas.',
+        fields: rounds.flat(),
+        body: () => '<div class="tokens" id="fichas">' + tokenBoard() + '</div><p class="feedback" id="comentario-fichas" role="status"></p>' +
+          '<div class="rounds">' + rounds.map((fields, i) => '<fieldset class="round"><legend>Ronda ' + (i + 1) + '</legend>' + fields.map(renderField).join('') + '</fieldset>').join('') + '</div>',
+        key: 'Ronda 1: quedan 4 H₂ y 1 O₂, con 2 H₂O acumuladas. Ronda 2: quedan 2 H₂ y 0 O₂, con 4 H₂O acumuladas.',
+        points: [automatic('Registro de la ronda 1', () => roundMatches(0, [4, 1, 2])), automatic('Registro de la ronda 2', () => roundMatches(1, [2, 0, 4]))]
+      },
+      {
+        id: 'e3', name: 'Detecta el cuello de botella',
+        prompt: '¿Qué reactivo se acaba primero? Usa el conteo de las fichas para justificar.',
+        fields: [field('e3-reactivo', 'Reactivo limitante', 'radio', [['H₂', 'H₂'], ['O₂', 'O₂']]), field('e3-razon', 'Justificación', 'area')],
+        key: 'El O₂ se agota al terminar la segunda ronda. Quedan 2 fichas de H₂, pero falta O₂ para formar otro lote.',
+        points: [automatic('Reactivo limitante', choice('e3-reactivo', 'O₂')), manual('Usé las cantidades restantes para justificar.', 'e3-razon')]
+      },
+      calculation('e4', 'Del mol al gramo', 'Ahora tienes 6,0 mol de H₂ y 2,0 mol de O₂. Usa 2 H₂ + O₂ → 2 H₂O y M(H₂O) = 18,0 g/mol. Halla los moles de H₂O que se forman y su masa.',
+        'g de H₂O', '2,0 mol O₂ × (2 mol H₂O ÷ 1 mol O₂) = 4,0 mol H₂O. La masa es 4,0 mol × 18,0 g/mol = 72 g.', 72,
+        'Usé el reactivo limitante y obtuve 4,0 mol de H₂O antes de calcular la masa.'),
+      {
+        id: 'e5', name: 'Completa el pedido',
+        prompt: 'Un cliente necesita 6,0 mol de H₂O. Parte otra vez de 6,0 mol de H₂ y 2,0 mol de O₂. Solo puedes añadir un reactivo. ¿Cuál y cuántos moles agregarías? Muestra cómo lo sabes.',
+        fields: [field('e5-reactivo', 'Reactivo que agregarías', 'radio', [['H₂', 'H₂'], ['O₂', 'O₂']]), field('e5-proceso', 'Proceso obligatorio', 'area'), field('e5-moles', 'Respuesta final (mol que agregarías)', 'number')],
+        key: 'La reacción necesita 3,0 mol de O₂ para formar 6,0 mol de H₂O. Ya hay 2,0 mol de O₂, así que se agrega 1,0 mol de O₂.',
+        points: [automatic('Reactivo elegido', choice('e5-reactivo', 'O₂')), manual('Calculé la diferencia entre el O₂ requerido y el disponible.', 'e5-proceso', quantity('e5-moles', 1))]
+      }
+    ]
+  },
+  soluciones: {
+    name: 'Código de soluciones', topic: 'Soluciones químicas',
+    summary: 'Descifra una sopa de letras y resuelve un reto de dilución.',
+    context: 'Encuentra las palabras a partir de las pistas. Luego usa lo que descubriste para preparar una solución con la concentración indicada.',
+    support: 'M = n ÷ V. Usa n en mol y V en L para obtener M en mol/L. En una dilución, M₁ × V₁ = M₂ × V₂. Usa la misma unidad para V₁ y V₂.',
+    tasks: [
+      {
+        id: 's1', name: 'Descifra cuatro palabras',
+        prompt: 'Toca la primera y la última letra de cada palabra. Pueden estar en horizontal, vertical o diagonal, en ambos sentidos.',
+        fields: [], body: wordPuzzle,
+        key: 'SOLUTO (I9–D9), SOLVENTE (A1–H8), MOLARIDAD (B1–B9) y DILUCIÓN (I1–I8). Cada palabra vale 0,5 puntos.'
+      },
+      {
+        id: 's2', name: 'Aplica el código',
+        prompt: 'En agua azucarada, ¿cuál es el soluto y cuál es el solvente? Explica cómo reconociste cada uno.',
+        fields: [field('s2-roles', 'Mi explicación', 'area')],
+        key: 'El azúcar es el soluto porque se disuelve. El agua es el solvente porque disuelve el azúcar.',
+        points: [manual('Identifiqué el azúcar como soluto y expliqué por qué.', 's2-roles'), manual('Identifiqué el agua como solvente y expliqué por qué.', 's2-roles')]
+      },
+      calculation('s3', 'Calcula la molaridad', 'Una solución madre contiene 0,200 mol de soluto en 100,0 mL de solución. Calcula su molaridad.', 'mol/L',
+        '100,0 mL = 0,1000 L. M = 0,200 mol ÷ 0,1000 L = 2,00 mol/L.', 2, 'Convertí a litros y dividí los moles de soluto por el volumen en litros.'),
+      calculation('s4', 'Programa la dilución', 'Necesitas 100,0 mL de solución a 0,500 mol/L. ¿Qué volumen debes tomar de la solución madre?', 'mL',
+        'V₁ = (0,500 mol/L × 100,0 mL) ÷ 2,00 mol/L = 25,0 mL.', 25, 'Despejé V₁ y sustituí la concentración de la solución madre y los datos de la dilución.'),
+      {
+        id: 's5', name: 'Elige el protocolo',
+        prompt: 'Marca el protocolo y explica qué pasa con los moles de soluto de la porción que diluyes.',
+        fields: [protocol, field('s5-razon', 'Explicación', 'area')],
+        key: 'Opción B. Completa con agua hasta que el volumen total sea 100,0 mL. Los moles de soluto de la porción se conservan porque solo se añade agua.',
+        points: [automatic('Protocolo elegido', choice('s5-opcion', 'B')), manual('Expliqué por qué se conserva la cantidad de soluto.', 's5-razon')]
+      }
+    ]
+  }
+};
+
+const roundMatches = (i, values) => rounds[i].every(({id}, j) => numeric(id, values[j]));
+
+const identity = [
+  field('nombre', 'Nombre de la estudiante'),
+  field('curso', 'Curso'),
+  field('fecha', 'Fecha', 'date')
+];
+const allTasks = Object.values(activities).flatMap(activity => activity.tasks);
+const taskMap = new Map(allTasks.map(task => [task.id, task]));
+const allFields = [...identity, ...allTasks.flatMap(task => task.fields)];
+const fieldsById = new Map(allFields.map(item => [item.id, item]));
+const taskByField = new Map(allTasks.flatMap(task => task.fields.map(item => [item.id, task])));
+const app = document.querySelector('#contenido');
+const cover = document.querySelector('#portada');
+const status = document.querySelector('#estado-guardado');
+const importFile = document.querySelector('#archivo-respaldo');
+const format = 'santa-maria-quimica10-acompanamiento-v1';
+const emptyState = () => ({fields: {}, found: [], lots: 0, criteria: {}});
+let state = emptyState();
+let page = 'inicio';
+let scope = 'todas';
+let wordStart = null;
+let focusedCell = 0;
+let enlarged = false;
+let chosenTokens = new Set();
+let toastTimer;
+
+const esc = value => String(value).replace(/[&<>"']/g, symbol => ({
+  '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+})[symbol]);
+const get = id => state.fields[id] ?? '';
+const filled = id => get(id).trim() !== '';
+const params = new Intl.NumberFormat('es-CO', {maximumFractionDigits: 1});
+const shown = value => params.format(value);
+
+function cleanState(raw) {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) throw new Error('Respaldo inválido');
+  const restored = emptyState();
+  for (const item of allFields) {
+    const value = raw.fields?.[item.id];
+    if (typeof value !== 'string') continue;
+    const supported = !item.values.length || item.values.some(([option]) => option === value);
+    if (supported) restored.fields[item.id] = value.slice(0, item.kind === 'area' ? 1500 : 160);
+  }
+  if (Array.isArray(raw.found)) restored.found = words.map(item => item.word).filter(word => raw.found.includes(word));
+  if ([0, 1, 2].includes(raw.lots)) restored.lots = raw.lots;
+  for (const task of allTasks) {
+    task.points?.forEach((criterion, i) => {
+      const id = task.id + '-' + i;
+      if (criterion.evidence && raw.criteria?.[id] === true) restored.criteria[id] = true;
+    });
+  }
+  return restored;
+}
+
+function save() {
+  try {
+    localStorage.setItem(format, JSON.stringify(state));
+    status.textContent = 'Avance guardado en este navegador';
+  } catch {
+    status.textContent = 'Usa «Descargar respaldo» para guardar el avance';
+  }
+}
+
+function say(message) {
+  const toast = document.querySelector('#aviso');
+  clearTimeout(toastTimer);
+  toast.textContent = message;
+  toast.hidden = false;
+  toastTimer = setTimeout(() => { toast.hidden = true; }, 4300);
+}
+
+function fieldChoices(item) {
+  const graph = item.kind === 'graph';
+  const options = item.values.map(([value, label]) => {
+    const content = graph
+      ? '<span>' + esc(value) + '</span>' + chart(value, label)
+      : '<span>' + esc(value === label ? label : value + '. ' + label) + '</span>';
+    return '<label class="option' + (graph ? ' chart-option' : '') + '"><input type="radio" name="' + item.id +
+      '" data-field="' + item.id + '" value="' + esc(value) + '"' + (get(item.id) === value ? ' checked' : '') +
+      (graph ? ' aria-label="' + esc('Gráfica ' + value + '. ' + label) + '"' : '') + '>' + content + '</label>';
+  }).join('');
+  return '<fieldset><legend>' + esc(item.label) + '</legend>' + (graph ? '<div class="chart-choices">' + options + '</div>' : options) + '</fieldset>';
+}
+
+function renderField(item) {
+  if (item.values.length) return fieldChoices(item);
+  const attributes = ' data-field="' + item.id + '"';
+  const control = item.kind === 'area'
+    ? '<textarea' + attributes + ' maxlength="1500" rows="3">' + esc(get(item.id)) + '</textarea>'
+    : '<input' + attributes + ' type="' + (item.kind === 'date' ? 'date' : 'text') + '" maxlength="160"' +
+      (item.kind === 'number' ? ' inputmode="decimal"' : '') + ' value="' + esc(get(item.id)) + '">';
+  return '<label class="field">' + esc(item.label) + control + '</label>';
+}
+
+const renderFields = fields => '<div class="fields">' + fields.map(renderField).join('') + '</div>';
+const identityForm = () => '<div class="identity">' + identity.map(renderField).join('') + '</div>';
+
+function chart(letter, label) {
+  const x = v => 32 + v * 10;
+  const y = p => 107 - p * 23;
+  const volumes = [4, 6, 8, 12];
+  const pressures = {A: [1, 1.5, 2, 3], B: [3, 2, 1.5, 1], C: [3, 2.5, 2, 1]};
+  const points = letter === 'B'
+    ? Array.from({length: 25}, (_, i) => {
+        const v = 4 + i / 3;
+        return [x(v), y(12 / v)].join(',');
+      })
+    : volumes.map((v, i) => [x(v), y(pressures[letter][i])].join(','));
+  return '<svg class="chart" viewBox="0 0 188 134" role="img" aria-label="' + esc(label) + '">' +
+    '<path class="chart-axis" d="M32 26v81h130"/>' +
+    volumes.map(v => '<path class="chart-guide" d="M' + x(v) + ' 104v6"/><text x="' + x(v) + '" y="120" text-anchor="middle">' + v + '</text>').join('') +
+    [1, 2, 3].map(p => '<path class="chart-guide" d="M29 ' + y(p) + 'h131"/><text x="26" y="' + (y(p) + 2.5) + '" text-anchor="end">' + p + '</text>').join('') +
+    '<text x="19" y="19">P (atm)</text><text x="154" y="130">V (mL)</text>' +
+    '<polyline class="chart-line" points="' + points.join(' ') + '"/>' +
+    volumes.map((v, i) => '<circle fill="#0f6b78" cx="' + x(v) + '" cy="' + y(pressures[letter][i]) + '" r="2.7"/>').join('') + '</svg>';
+}
+
+function gasTable() {
+  return '<div class="table-wrap"><table class="number"><caption>Datos de la jeringa</caption><tbody>' +
+    '<tr><th scope="row">V (mL)</th><td>4</td><td>6</td><td>8</td><td>12</td></tr>' +
+    '<tr><th scope="row">P (atm)</th><td>3,0</td><td>2,0</td><td>1,5</td><td>1,0</td></tr>' +
+    '</tbody></table></div>';
+}
+
+function tokenBoard() {
+  const rows = [['H₂', 6 - 2 * state.lots], ['O₂', 2 - state.lots]];
+  return rows.map(([type, total]) => '<div class="token-row"><strong>' + type + '</strong><div class="flex">' +
+    (total ? Array.from({length: total}, (_, i) => {
+      const id = type + '-' + i;
+      return '<button type="button" class="token" data-token="' + id + '" aria-label="Ficha ' + type + ' ' + (i+1) +
+        '" aria-pressed="' + chosenTokens.has(id) + '">' + type + '</button>';
+    }).join('') : '<span class="muted">Sin fichas</span>') +
+    '</div></div>').join('') + '<p><strong>H₂O acumulada:</strong> ' + (2 * state.lots) + ' moléculas</p>' +
+    '<div class="flex"><button class="primary" data-action="lote"' + (state.lots === 2 ? ' disabled' : '') + '>Crear lote</button>' +
+    '<button data-action="reiniciar-fichas">Reiniciar fichas</button></div>';
+}
+
+function wordCells(item) {
+  const dr = Math.sign(Math.floor(item.end / 9) - Math.floor(item.start / 9));
+  const dc = Math.sign((item.end % 9) - (item.start % 9));
+  return [...item.word].map((_, i) => item.start + i * (dr * 9 + dc));
+}
+
+function coordinate(n) {
+  return String.fromCharCode(65 + Math.floor(n / 9)) + (n % 9 + 1);
+}
+
+function wordPuzzle() {
+  return '<div class="puzzle"><div><div class="grid-scroll' + (enlarged ? ' large' : '') + '" id="cuadricula-scroll">' +
+    '<div class="word-grid" role="group" aria-label="Sopa de letras de nueve filas y nueve columnas">' +
+    [...grid].map((letter, n) => '<button type="button" data-cell="' + n + '" tabindex="' + (n === focusedCell ? 0 : -1) +
+      '" aria-label="' + letter + ', casilla ' + coordinate(n) + '" aria-pressed="false">' + letter + '</button>').join('') +
+    '</div></div><div class="flex"><button data-action="ampliar" aria-pressed="' + enlarged + '">' +
+    (enlarged ? 'Ajustar cuadrícula' : 'Ampliar cuadrícula') + '</button><button data-action="cancelar-palabra">Cancelar selección</button></div></div>' +
+    '<div><h3>Pistas</h3><ol>' + words.map(item => '<li>' + esc(item.clue) + '</li>').join('') +
+    '</ol><p id="conteo-palabras" role="status"></p><div class="flex" id="palabras-encontradas"></div></div></div>' +
+    '<p class="feedback" id="comentario-palabra" role="status"></p>';
+}
+
+function feedback(id, message, retry = false) {
+  const target = document.getElementById(id);
+  if (!target) return;
+  target.textContent = message;
+  target.dataset.kind = retry ? 'retry' : 'ok';
+}
+
+function paintWords() {
+  const counter = document.querySelector('#conteo-palabras');
+  if (!counter) return;
+  const foundCells = new Set(words.filter(item => state.found.includes(item.word)).flatMap(wordCells));
+  app.querySelectorAll('[data-cell]').forEach(button => {
+    const n = Number(button.dataset.cell);
+    button.classList.toggle('found', foundCells.has(n));
+    button.classList.toggle('start', n === wordStart);
+    button.tabIndex = n === focusedCell ? 0 : -1;
+    button.setAttribute('aria-pressed', String(foundCells.has(n) || n === wordStart));
+  });
+  counter.textContent = state.found.length + ' de 4 palabras encontradas';
+  document.querySelector('#palabras-encontradas').innerHTML = state.found.map(word => '<span class="word-chip">' + esc(word) + ' ✓</span>').join('');
+}
+
+function chooseLetter(n) {
+  focusedCell = n;
+  if (wordStart === null) {
+    wordStart = n;
+    feedback('comentario-palabra', 'Ahora toca el otro extremo de la palabra.');
+  } else {
+    const found = words.find(item => (item.start === wordStart && item.end === n) || (item.end === wordStart && item.start === n));
+    wordStart = null;
+    if (!found) feedback('comentario-palabra', 'Esta selección no coincide con una pista. Intenta con otros extremos.', true);
+    else if (state.found.includes(found.word)) feedback('comentario-palabra', found.word + ' ya está marcada.');
+    else {
+      state.found.push(found.word);
+      save();
+      feedback('comentario-palabra', 'Encontraste ' + found.word + '.');
+    }
+  }
+  paintWords();
+  updateProgress();
+}
+
+function createLot() {
+  if (state.lots >= 2) return;
+  const hydrogen = [...chosenTokens].filter(token => token.startsWith('H₂-')).length;
+  if (hydrogen !== 2 || chosenTokens.size - hydrogen !== 1) {
+    feedback('comentario-fichas', 'Revisa la ecuación balanceada y ajusta las fichas que seleccionaste.', true);
+    return;
+  }
+  state.lots++;
+  chosenTokens.clear();
+  save();
+  document.querySelector('#fichas').innerHTML = tokenBoard();
+  document.querySelector('[data-action="reiniciar-fichas"]').focus();
+  feedback('comentario-fichas', 'Lote ' + state.lots + ' creado. Registra los datos en la ronda ' + state.lots + '.');
+}
+
+function complete(task) {
+  return task.id === 's1' ? state.found.length === words.length : task.fields.every(({id}) => filled(id));
+}
+function progress(id) {
+  return activities[id].tasks.filter(complete).length;
+}
+function meter(id) {
+  const value = progress(id);
+  return '<div class="progress-label"><span data-count="' + id + '">' + value + ' de 5 retos completos</span>' +
+    '<progress data-progress="' + id + '" max="5" value="' + value + '" aria-label="Retos completos de ' + esc(activities[id].name) + '"></progress></div>';
+}
+function updateProgress() {
+  if (!activities[page]) return;
+  const count = progress(page);
+  const bar = app.querySelector('[data-progress="' + page + '"]');
+  const label = app.querySelector('[data-count="' + page + '"]');
+  if (bar) bar.value = count;
+  if (label) label.textContent = count + ' de 5 retos completos';
+}
+
+function home() {
+  return '<section class="card intro"><h2>Elige una actividad para esta clase</h2>' +
+    '<p>Cada actividad dura 35 minutos y se puede hacer por separado. Registra tus datos y consulta <strong>Mis resultados</strong> para revisar y descargar tu trabajo.</p>' +
+    identityForm() + '</section><div class="tiles">' +
+    Object.entries(activities).map(([id, activity]) => '<section class="card tile"><div class="tile-heading"><div><p class="kicker">' +
+      esc(activity.topic) + '</p><h3>' + esc(activity.name) + '</h3></div>' + art[id] + '</div><p class="muted">' +
+      esc(activity.summary) + '</p>' + meter(id) + '<a class="button primary" href="#' + id + '" aria-label="Abrir ' +
+      esc(activity.name) + '">' + (activity.tasks.some(task => task.fields.some(({id}) => filled(id))) || (id === 'soluciones' && state.found.length) || (id === 'estequiometria' && state.lots) ? 'Continuar' : 'Empezar') +
+      ' ›</a></section>').join('') + '</div>' +
+    '<details class="card"><summary>Indicaciones para el docente acompañante</summary><p>Elija una actividad del menú. Dé 5 min para leer, 25 min para resolver y 5 min para revisar. El trabajo es individual y puede hacerse con calculadora.</p>' +
+    '<p>Pida a las estudiantes que revisen sus procedimientos en <strong>Mis resultados</strong> y descarguen su informe con el nombre y el curso.</p></details>';
+}
+
+function taskCard(task, index) {
+  const body = task.body
+    ? task.body()
+    : task.fields.map(renderField).join('');
+  const hasAuto = task.points?.some(point => !point.evidence);
+  const check = hasAuto ? '<button type="button" data-check="' + task.id +
+    '">Comprobar</button><p class="feedback" id="comentario-' + task.id + '" role="status"></p>' : '';
+  return '<section class="card" id="reto-' + task.id + '"><header class="task-heading"><span class="task-number" aria-hidden="true">' +
+    (index + 1) + '</span><h3>' + esc(task.name) + '</h3><span class="points">2 puntos</span></header><p>' +
+    esc(task.prompt) + '</p>' + body + check + '</section>';
+}
+
+function activityPage(id) {
+  const activity = activities[id];
+  return '<section class="card intro"><p class="kicker">' + esc(activity.topic) + '</p><h1>' + esc(activity.name) +
+    '</h1><p>' + esc(activity.context) + '</p><details><summary>Ecuaciones y datos de apoyo</summary><p class="callout">' +
+    esc(activity.support) + '</p></details>' + meter(id) + '</section>' +
+    activity.tasks.map(taskCard).join('') +
+    '<div class="flex no-print"><a class="button" href="#inicio">‹ Volver a la página inicial</a>' +
+    '<a class="button primary" href="#resultados">Revisar mis respuestas ›</a></div>';
+}
+
+function scoreCriterion(task, point, i) {
+  if (!point.evidence) return Number(point.verify());
+  return Number(Boolean(pointEligible(point) && state.criteria[task.id + '-' + i]));
+}
+
+function pointEligible(point) {
+  return filled(point.evidence) && (!point.verify || point.verify());
+}
+
+function scoreTask(task) {
+  return task.id === 's1' ? state.found.length / 2 : task.points.reduce((sum, point, i) => sum + scoreCriterion(task, point, i), 0);
+}
+
+function scoreActivity(id) {
+  return activities[id].tasks.reduce((sum, task) => sum + scoreTask(task), 0);
+}
+
+function checkTask(id) {
+  const task = taskMap.get(id);
+  const automaticPoints = task.points.filter(point => !point.evidence);
+  const correct = automaticPoints.filter(point => point.verify()).length;
+  if (!task.fields.some(({id}) => filled(id))) {
+    feedback('comentario-' + id, 'Registra una respuesta antes de comprobar.', true);
+    return;
+  }
+  const result = correct === automaticPoints.length
+    ? 'Parte comprobable correcta.'
+    : 'Coinciden ' + correct + ' de ' + automaticPoints.length + ' criterios comprobables. Revisa los datos o las casillas pendientes.';
+  const open = task.points.some(point => point.evidence) ? ' Revisa el procedimiento o la justificación en «Mis resultados».' : '';
+  feedback('comentario-' + id, result + open, correct !== automaticPoints.length);
+}
+
+function formatValue(item) {
+  const value = get(item.id).trim();
+  const choice = item.values.find(([id]) => id === value);
+  if (!choice) return value || 'Sin respuesta';
+  if (item.kind === 'graph') return 'Gráfica ' + value;
+  return choice[0] === choice[1] ? choice[1] : choice.join('. ');
+}
+
+function taskAnswers(task) {
+  if (task.id === 's1') {
+    const found = words.filter(item => state.found.includes(item.word));
+    return '<p><strong>Palabras encontradas:</strong> ' + (found.length
+      ? esc(found.map(item => item.word + ' (' + coordinate(item.start) + '–' + coordinate(item.end) + ')').join(', '))
+      : 'Ninguna registrada') + '</p>';
+  }
+  const groupLabel = id => task.id === 'e2' ? 'Ronda ' + id.slice(-1) + ' · ' : '';
+  return '<dl class="answers">' + task.fields.map(item => '<dt>' + esc(groupLabel(item.id) + item.label) +
+    '</dt><dd>' + esc(formatValue(item)) + '</dd>').join('') + '</dl>';
+}
+
+function reviewCriteria(task) {
+  if (!task.points) return '';
+  const manualPoints = task.points.filter(point => point.evidence);
+  const objective = task.points.filter(point => !point.evidence);
+  return (objective.length ? '<p class="muted">Comprobación automática · ' +
+    objective.map(point => esc(point.text) + ' ' + Number(point.verify()) + '/1').join(' · ') + '</p>' : '') +
+    (manualPoints.length ? '<div class="criteria no-print">' + task.points.map((point, i) => {
+      if (!point.evidence) return '';
+      const eligible = pointEligible(point);
+      const criterion = task.id + '-' + i;
+      return '<label class="option"><input type="checkbox" data-criterion="' + criterion + '"' + (eligible && state.criteria[criterion] ? ' checked' : '') +
+        (eligible ? '' : ' disabled') + '><span>' + esc(point.text) + ' <small>(1 punto)</small>' +
+        (eligible ? '' : '<br><small class="muted">Completa o corrige la respuesta correspondiente.</small>') + '</span></label>';
+    }).join('') + '</div>' : '');
+}
+
+function reportContents(forDownload = false) {
+  const selected = scope === 'todas' ? Object.keys(activities) : [scope];
+  const title = forDownload ? '<h1>Resultados de Química 10°</h1>' : '<h2>Informe de Química 10°</h2>';
+  const meta = identity.map(item => '<strong>' + esc(item.label) + '</strong> ' + esc(get(item.id) || '—')).join(' · ');
+  return title + '<p class="report-meta">' + meta + '</p>' +
+    selected.map(id => {
+      const activity = activities[id];
+      return '<section class="result-section"><h2>' + esc(activity.name) + '</h2><p><strong data-total="' + id + '">' +
+        shown(scoreActivity(id)) + ' / 10</strong> · ' + progress(id) + ' de 5 retos completos</p>' +
+        (forDownload ? '' : '<p class="no-print"><a class="button" href="#' + id + '">Volver a esta actividad</a></p>') +
+        activity.tasks.map((task, i) => '<div class="result-item"><h3>' + (i + 1) + '. ' + esc(task.name) +
+          ' <span class="points" data-score="' + task.id + '">' + shown(scoreTask(task)) + ' / 2</span></h3>' + taskAnswers(task) +
+          (forDownload ? '' : '<details class="no-print"><summary>Ver clave y revisar</summary><p class="callout">' + esc(task.key) +
+            '</p>' + reviewCriteria(task) + '</details>') + '</div>').join('') + '</section>';
+    }).join('');
+}
+
+function report() {
+  return '<section class="card intro no-print"><h1>Mis resultados</h1>' +
+    '<p>Abre la clave de cada reto y marca los criterios logrados en las respuestas abiertas. Los datos y las elecciones se puntúan automáticamente. El informe recoge las respuestas y el puntaje que ves aquí.</p>' +
+    identityForm() + '<label class="field">Actividad para revisar o descargar<select id="alcance"><option value="todas">Las tres actividades</option>' +
+    Object.entries(activities).map(([id, activity]) => '<option value="' + id + '"' + (scope === id ? ' selected' : '') + '>' +
+      esc(activity.name) + '</option>').join('') + '</select></label><div class="flex">' +
+    '<button class="primary" data-action="informe">Descargar informe HTML</button><button data-action="imprimir">Imprimir / Guardar PDF</button>' +
+    '<button data-action="respaldo">Descargar respaldo</button><button data-action="cargar">Cargar respaldo</button></div>' +
+    '<p class="muted">El respaldo permite continuar las tres actividades en otro dispositivo.</p></section><article class="card" id="informe">' +
+    reportContents() + '</article><a class="button no-print" href="#inicio">‹ Volver a la página inicial</a>';
+}
+
+function updateScores() {
+  app.querySelectorAll('[data-score]').forEach(el => {
+    el.textContent = shown(scoreTask(taskMap.get(el.dataset.score))) + ' / 2';
+  });
+  app.querySelectorAll('[data-total]').forEach(el => {
+    el.textContent = shown(scoreActivity(el.dataset.total)) + ' / 10';
+  });
+}
+
+function render(next, focus = true) {
+  if (next === 'resultados' && page !== 'resultados') scope = activities[page] ? page : 'todas';
+  page = next;
+  cover.hidden = page !== 'inicio';
+  wordStart = null;
+  chosenTokens.clear();
+  document.querySelectorAll('nav [data-page]').forEach(link => {
+    if (link.dataset.page === page) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
+  });
+  if (page === 'inicio') app.innerHTML = home();
+  else if (page === 'resultados') app.innerHTML = report();
+  else app.innerHTML = activityPage(page);
+  paintWords();
+  if (focus) {
+    app.focus({preventScroll: true});
+    window.scrollTo(0, 0);
+  }
+}
+
+function route(focus = true) {
+  const hash = location.hash.slice(1);
+  if (hash === 'contenido') return;
+  render(hash === 'resultados' || Object.prototype.hasOwnProperty.call(activities, hash) ? hash : 'inicio', focus);
+}
+
+function download(content, mime, prefix, extension) {
+  const filename = get('nombre').normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().replace(/[^a-zA-Z0-9_-]+/g, '_').slice(0, 60);
+  const url = URL.createObjectURL(new Blob([content], {type: mime}));
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = prefix + '_' + (filename || 'Quimica_10') + '.' + extension;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 60_000);
+}
+
+function downloadReport() {
+  const stylesheet = document.querySelector('style').textContent;
+  const markup = '<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">' +
+    '<title>Resultados de Química 10°</title><style>' + stylesheet + '</style></head><body><main class="wrap"><article class="card">' +
+    '<p class="kicker">Colegio Santa María · Departamento de Química</p>' + reportContents(true) + '</article></main></body></html>';
+  download(markup, 'text/html;charset=utf-8', 'Resultados_Quimica_10', 'html');
+}
+
+const actions = {
+  lote: createLot,
+  'reiniciar-fichas': () => {
+    state.lots = 0;
+    chosenTokens.clear();
+    save();
+    document.querySelector('#fichas').innerHTML = tokenBoard();
+    document.querySelector('[data-action="reiniciar-fichas"]').focus();
+    feedback('comentario-fichas', 'Fichas listas para jugar otra vez.');
+  },
+  ampliar: button => {
+    enlarged = !enlarged;
+    const wrapper = document.querySelector('#cuadricula-scroll');
+    wrapper.classList.toggle('large', enlarged);
+    if (!enlarged) wrapper.scrollLeft = 0;
+    button.setAttribute('aria-pressed', String(enlarged));
+    button.textContent = enlarged ? 'Ajustar cuadrícula' : 'Ampliar cuadrícula';
+  },
+  'cancelar-palabra': () => {
+    wordStart = null;
+    paintWords();
+    feedback('comentario-palabra', 'Selección cancelada.');
+  },
+  informe: downloadReport,
+  imprimir: () => window.print(),
+  respaldo: () => download(JSON.stringify({format, data: state}, null, 2), 'application/json;charset=utf-8', 'Respaldo_Quimica_10', 'json'),
+  cargar: () => importFile.click()
+};
+
+app.addEventListener('click', event => {
+  const button = event.target.closest('button');
+  if (!button) return;
+  const {cell, token, check, action} = button.dataset;
+  if (cell !== undefined) chooseLetter(Number(cell));
+  if (token) {
+    if (chosenTokens.has(token)) chosenTokens.delete(token);
+    else chosenTokens.add(token);
+    button.setAttribute('aria-pressed', String(chosenTokens.has(token)));
+    feedback('comentario-fichas', '');
+  }
+  if (check) checkTask(check);
+  if (action) actions[action](button);
+});
+
+app.addEventListener('keydown', event => {
+  const button = event.target.closest('[data-cell]');
+  if (!button) return;
+  const n = Number(button.dataset.cell);
+  const delta = {ArrowUp: -9, ArrowDown: 9, ArrowLeft: -1, ArrowRight: 1}[event.key];
+  if (!delta) return;
+  event.preventDefault();
+  if ((delta === -1 && n % 9 === 0) || (delta === 1 && n % 9 === 8) || n + delta < 0 || n + delta >= grid.length) return;
+  focusedCell = n + delta;
+  paintWords();
+  app.querySelector('[data-cell="' + focusedCell + '"]').focus();
+});
+
+app.addEventListener('input', event => {
+  const target = event.target;
+  const id = target.dataset.field;
+  if (!id || !fieldsById.has(id)) return;
+  state.fields[id] = target.value;
+  const task = taskByField.get(id);
+  if (task) {
+    task.points?.forEach((point, i) => {
+      if (point.evidence === id || (point.verify && point.evidence)) delete state.criteria[task.id + '-' + i];
+    });
+    feedback('comentario-' + task.id, '');
+  }
+  save();
+  updateProgress();
+  if (page === 'resultados') document.querySelector('#informe').innerHTML = reportContents();
+});
+
+app.addEventListener('change', event => {
+  const target = event.target;
+  if (target.id === 'alcance') {
+    scope = target.value;
+    document.querySelector('#informe').innerHTML = reportContents();
+  }
+  if (target.dataset.criterion) {
+    state.criteria[target.dataset.criterion] = target.checked;
+    save();
+    updateScores();
+  }
+});
+
+importFile.addEventListener('change', async () => {
+  const file = importFile.files[0];
+  if (!file) return;
+  try {
+    if (file.size > 200_000) throw new Error('Respaldo inválido');
+    const raw = JSON.parse(await file.text());
+    if (raw.format !== format) throw new Error('Respaldo inválido');
+    const incoming = cleanState(raw.data);
+    const hasWork = Object.values(state.fields).some(value => value.trim()) || state.lots || state.found.length;
+    if (!hasWork || window.confirm('¿Cargar el respaldo y reemplazar el avance abierto en este navegador?')) {
+      state = incoming;
+      save();
+      render('resultados');
+      say('Respaldo cargado.');
+    }
+  } catch {
+    say('Selecciona un respaldo JSON descargado desde estas actividades de décimo.');
+  } finally {
+    importFile.value = '';
+  }
+});
+
+window.addEventListener('hashchange', () => route());
+try {
+  const stored = localStorage.getItem(format);
+  if (stored) state = cleanState(JSON.parse(stored));
+} catch {
+  // El archivo también funciona con el almacenamiento local desactivado.
+}
+if (location.hash === '#contenido') render('inicio', false);
+else route(false);
+save();
+
+</script>
+</body>
+</html>
